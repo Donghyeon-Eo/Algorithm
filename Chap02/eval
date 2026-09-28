@@ -1,0 +1,36 @@
+stack = []
+
+def eval_profix(exparr):
+    i =0                  # exparr의 위치를 표시할 parameter
+    l = len(exparr)       # exparr의 길이
+
+    stack = []            # 숫자들이 들어갈 stack
+    for i in range(l):    # exparr의 길이 만큼 반복
+        ch = exparr[i]
+        if ch != '+' and ch != '-' and ch != '*' and ch != '/':      # 숫자인 경우 stack에 넣어준다.
+            value = int(ch)
+            stack.append(value)
+
+        else:
+            op2 = stack.pop()                                        # 연산기호인 경우 계산할 것이다 pop으로 숫자들을 꺼내준다.
+            op1 = stack.pop()
+
+            if ch == '+':                                            # 연산기호에 따른 계산진행하고 리턴한다.
+                stack.append(op1 + op2)
+            elif ch == '-':
+                stack.append(op1 - op2)
+            elif ch == '/':
+                stack.append(op1 / op2)
+            else :
+                stack.append(op1 * op2)
+
+
+
+    return stack.pop()
+
+
+
+
+
+hello = ["16","23","+"]                                            #postfix로 구현
+print(eval_profix(hello))
