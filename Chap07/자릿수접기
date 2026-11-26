@@ -1,0 +1,16 @@
+# 자릿수 접기
+
+def hash_func(key, table_size): #key는 character, table size는 int
+    hash_value = 0
+    for ch in key:
+        hash_value += ord(ch) # char의 int 값을 뽑아내기 처음 봄;;
+    return hash_value % table_size #table의 크기에 맞춰서 넣어주기
+
+# 테스트 부분
+if __name__ == "__main__":
+    table_size = 10
+    words = ["apple", "banana", "grape", "melon", "peach"]
+
+    for word in words:
+        index = hash_func(word, table_size)
+        print(f"키: {word:6s} -> 해시 인덱스: {index}")
