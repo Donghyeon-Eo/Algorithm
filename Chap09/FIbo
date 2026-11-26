@@ -68,7 +68,7 @@ if __name__== "__main__":
     print("FIB recursive version.... O(logn)")
     print(Fibonacci_DQ(40))
     print("FIB recursive version....")
-    print(Fibonacci_r(40)) # 혼자만 시간이 엄청 걸렸다! 나머진 비슷했따.
+    print(Fibonacci_r(40)) # 혼자만 시간이 엄청 걸렸다! 나머진 비슷했따. 체감이 많이 된 부분
 
 
     print("FIB memoization")
