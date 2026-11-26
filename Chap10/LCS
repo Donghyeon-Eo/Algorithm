@@ -1,0 +1,35 @@
+def LCS_rec(X,Y,m,n): # m은 문자열 X의 길이 , n은 문자열 Y의 길이
+    if m==0 or n==0:
+        return 0
+    elif X[m-1] == Y[n-1]:
+        return LCS_rec(X,Y,m-1,n-1) +1
+    else:
+        return max(LCS_rec(X,Y,m-1,n),LCS_rec(X,Y,m,n-1))
+
+def LCS(X,Y):
+    m = len(X)
+    n = len(Y)
+    # 표 만들기
+    c = [[None] * (n + 1) for _ in range(m + 1)]
+
+    for i in range(m+1):#초기화
+        c[i][0] = 0
+    for j in range(n+1):#초기화2
+        c[0][j] = 0
+
+    for i in range(1,m+1):
+        for j in range(1,n+1):
+            if X[i-1] == Y[j-1]:#앞끼리 같은 경우
+                c[i][j] = c[i-1][j-1] +1#대각선 값에 1더하기
+            else:
+                c[i][j] = max(c[i-1],[j],c[i][j-1])# 아니면 비교하기
+    return c[m][n]
+
+# 예시는 Ai활용했다.
+if __name__ == "__main__":
+    X = "ABCBDAB"
+    Y = "BDCABA"
+    m, n = len(X), len(Y)
+
+    print("LCS (DP):", LCS(X, Y))
+    print("LCS (Recursive):", LCS_rec(X, Y, m, n))
