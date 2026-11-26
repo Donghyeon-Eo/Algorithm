@@ -1,0 +1,97 @@
+Chap05/BST.py
+
+class TreeNode:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+
+class BST:
+    def __init__(self):
+        self.root = None
+
+    def delete(self, key):
+        self.root = self.delete_recursive(key, self.root)
+    def delete_recursive(self, key, node):
+        if  node is None:
+            return None
+        
+        if node.key > key:
+           node.left=  self.delete_recursive(key, node.left)
+        elif node.key < key:
+           node.right=  self.delete_recursive(key, node.right)
+        else:
+            if node.left is None:
+                return node.right
+            if node.right is None:
+                return node.left
+
+            sucessor = self.find_min(node.right)
+            node.key = sucessor.key
+            node.right = self.delete_recursive(sucessor.key, node.right)
+        return node
+
+    def find_min(self, node):
+        """가장 왼쪽에 위치한 최솟값 노드 탐색"""
+        while node.left is not None:
+            node = node.left
+        return node
+
+    
+    def insert(self, key):
+        new_node = TreeNode(key)
+        if self.root is None:
+            self.root = new_node
+            return
+        p = self.root
+        parent = None
+        while p is not None:
+            parent = p
+            if p.key > key:
+                p = p.left
+            elif p.key < key:
+                p = p.right
+            else:
+                return
+        if parent.key > key:
+            parent.left = new_node
+        else:
+            parent.right = new_node
+
+    def inorder(self):
+        result = []
+        self._inorder_recursive(self.root, result)
+        print(result)
+
+    def _inorder_recursive(self, node, result):
+        if node:
+            self._inorder_recursive(node.left, result)
+            result.append(node.key)
+            self._inorder_recursive(node.right, result)
+
+if __name__ == "__main__":
+    tree = BST()
+
+    # 초기 트리 생성
+    for key in [50, 30, 70, 20, 40, 60, 80]:
+        tree.insert(key)
+
+    print("--- 삭제 전 트리 ---")
+    tree.inorder()  # [20, 30, 40, 50, 60, 70, 80]
+
+    print("\n--- DELETE 테스트 ---")
+    # 1. Leaf 노드 삭제 (자식 0개)
+    tree.delete(20)
+    print("20 삭제 후 (예상: [30, 40, 50, 60, 70, 80]):")
+    tree.inorder()
+
+    # 2. 자식이 1개인 노드 삭제
+    tree.delete(30)
+    print("30 삭제 후 (예상: [40, 50, 60, 70, 80]):")
+    tree.inorder()
+
+    # 3. 자식이 2개인 노드(루트) 삭제
+    tree.delete(50)
+    print("50 삭제 후 (예상: [40, 60, 70, 80]):")
+    tree.inorder()
