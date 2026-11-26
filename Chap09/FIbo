@@ -1,0 +1,76 @@
+def Fibonacci_r(n): #recursive 방식의 FIbonacci
+    
+    if n==0 :
+        return 0
+    if n == 1 or n==2 :
+        return 1
+
+    return Fibonacci_r(n-1) + Fibonacci_r(n-2)
+
+def matrix_Multiply(A, B):  # 2x2 행렬 곱셈
+    return [
+        [A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]],
+        [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]],
+    ]
+
+def matrix_Power(A,n):
+    if n>1:
+        A = matrix_Power(A,n//2)
+        A = matrix_Multiply(A,A)
+
+        if n%2 ==1:
+            B = [[1,1],[1,0]]
+            A = matrix_Multiply(A,B)
+
+    return A
+
+def Fibonacci_DQ(n): #divide and conquer 방식으로 풀어본 것
+
+    if n==0 :
+        return 0
+    if n==1 or n==2 :
+        return 1
+
+    X = [[1,1],[1,0]]
+    Y = matrix_Power(X,n-1)
+
+    return Y[0][0]
+
+def Fibonacci_tabul(n): # iteration꼴이다.
+
+    if n<=1:
+        return n
+
+    FT = [0] * (n+1)
+    FT[1] =1
+
+    for i in range(2,n+1):
+        FT[i] = FT[i-1] + FT[i-2]# <= table형태로 저장한다.
+    return FT[n]
+
+def Fibonacci_top_down(n,memo): # Memoization 활용하기
+    if n <=1:
+        return n
+
+    if memo[n] != -1:
+        return memo[n]
+
+    memo[n] = Fibonacci_top_down(n-1,memo) + Fibonacci_top_down(n-2,memo)
+    return memo[n]
+
+
+
+if __name__== "__main__":
+
+    print("FIB iterative version....")
+    print(Fibonacci_tabul(40))
+
+    print("FIB recursive version.... O(logn)")
+    print(Fibonacci_DQ(40))
+    print("FIB recursive version....")
+    print(Fibonacci_r(40)) # 혼자만 시간이 엄청 걸렸다! 나머진 비슷했따.
+
+
+    print("FIB memoization")
+    memo = [0,1] + [-1] *100
+    print(Fibonacci_top_down(40,memo))
